@@ -1,0 +1,318 @@
+{
+  "branding": {
+    "siteTitle": "Anam",
+    "metaDescription": "Anam crafts precision tally counters in plastic, brushed metal and wood. Every count has a value.",
+    "logo": "images/anam_black_transparent.svg",
+    "logoDark": "",
+    "accent": "#b89b5e",
+    "bgLight": "#ffffff",
+    "bgDark": "#000000",
+    "fontHeading": "cormorant",
+    "fontBody": "jost"
+  },
+  "settings": {
+    "currency": "AED",
+    "checkoutLabel": "Not Available",
+    "cartEnabled": true,
+    "conceptNotice": "This website is a concept. The products shown are not real and are coming soon.",
+    "imageDisclaimer": "Image for illustration only. Actual product may differ.",
+    "contact": {
+      "email": "anamcounters@gmail.com",
+      "instagram": "anamcounters"
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "id": "collection",
+        "label": "Collection",
+        "href": "#collection",
+        "action": ""
+      },
+      {
+        "id": "craft",
+        "label": "Craft",
+        "href": "#craft",
+        "action": ""
+      }
+    ]
+  },
+  "hero": {
+    "quote": "Every count has a value",
+    "imageLight": "images/Webinterface.png",
+    "imageDark": "images/Weninterface_darkmode.png",
+    "exploreLabel": "Explore",
+    "buyLabel": "Buy"
+  },
+  "collection": {
+    "label": "Catalogue",
+    "title": "The Collection",
+    "sub": "Three instruments, one quiet idea: count what matters, then let it rest."
+  },
+  "products": [
+    {
+      "id": "basic",
+      "name": "Basic counter",
+      "shortName": "Basic",
+      "description": "A smooth, quiet click in a light plastic body. The counter you keep in a pocket and forget about until you need it.",
+      "material": "Plastic",
+      "price": 14,
+      "qtyLimit": 99,
+      "comingSoon": false,
+      "hidden": false,
+      "badge": "",
+      "specifications": [
+        {
+          "label": "Material",
+          "value": "Plastic"
+        },
+        {
+          "label": "Dimensions",
+          "value": "42 × 26 × 12 mm"
+        },
+        {
+          "label": "Weight",
+          "value": "32 g"
+        },
+        {
+          "label": "Mechanism",
+          "value": "Single-stop click"
+        }
+      ],
+      "colors": [
+        {
+          "id": "white",
+          "name": "White",
+          "swatch": "#ededea",
+          "image": "images/products/basic/white.png",
+          "imageDark": "images/products/basic/darkmodewhite.png"
+        },
+        {
+          "id": "black",
+          "name": "Black",
+          "swatch": "#111111",
+          "image": "images/products/basic/black.png",
+          "imageDark": "images/products/basic/darkmodeblack.png"
+        },
+        {
+          "id": "blue",
+          "name": "Blue",
+          "swatch": "#2f5480",
+          "image": "images/products/basic/blue.png",
+          "imageDark": "images/products/basic/darkmodeblue.png"
+        },
+        {
+          "id": "green",
+          "name": "Green",
+          "swatch": "#3f5c43",
+          "image": "images/products/basic/green.png",
+          "imageDark": "images/products/basic/darkmodegreen.png"
+        },
+        {
+          "id": "red",
+          "name": "Red",
+          "swatch": "#8e3a34",
+          "image": "images/products/basic/red.png",
+          "imageDark": "images/products/basic/darkmodered.png"
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow",
+          "swatch": "#d3ac4b",
+          "image": "images/products/basic/yellow.png",
+          "imageDark": "images/products/basic/darkmodeyellow.png"
+        },
+        {
+          "id": "brown",
+          "name": "Brown",
+          "swatch": "#6b4a32",
+          "image": "images/products/basic/brown.png",
+          "imageDark": "images/products/basic/darkmodebrown.png"
+        }
+      ]
+    },
+    {
+      "id": "premium",
+      "name": "Metallic counter",
+      "shortName": "Metallic",
+      "description": "Brushed metal with real weight in the hand and a click that settles. Made to be kept, not replaced.",
+      "material": "Brushed metal",
+      "price": 49,
+      "qtyLimit": 99,
+      "comingSoon": false,
+      "hidden": false,
+      "badge": "",
+      "specifications": [
+        {
+          "label": "Material",
+          "value": "Brushed metal"
+        },
+        {
+          "label": "Dimensions",
+          "value": "44 × 27 × 12 mm"
+        },
+        {
+          "label": "Weight",
+          "value": "58 g"
+        },
+        {
+          "label": "Mechanism",
+          "value": "Single-stop click"
+        }
+      ],
+      "colors": [
+        {
+          "id": "silver",
+          "name": "Silver",
+          "swatch": "#b9bec4",
+          "image": "images/products/metal/silver.png",
+          "imageDark": "images/products/metal/darkmodesilver.png"
+        },
+        {
+          "id": "gold",
+          "name": "Gold",
+          "swatch": "#c29c55",
+          "image": "images/products/metal/gold.png",
+          "imageDark": "images/products/metal/darkmodegold.png"
+        },
+        {
+          "id": "matte-black",
+          "name": "Matte black",
+          "swatch": "#1a1b1d",
+          "image": "images/products/metal/matteblack.png",
+          "imageDark": "images/products/metal/darkmodeblackmatte.png"
+        },
+        {
+          "id": "burgundy",
+          "name": "Burgundy",
+          "swatch": "#5d2530",
+          "image": "images/products/metal/burgundy.png",
+          "imageDark": "images/products/metal/darkmodeburdundy.png"
+        },
+        {
+          "id": "dark-green",
+          "name": "Dark green",
+          "swatch": "#24382d",
+          "image": "images/products/metal/darkgreen.png",
+          "imageDark": "images/products/metal/darkmodedarkgreen.png"
+        },
+        {
+          "id": "deep-navy",
+          "name": "Deep navy",
+          "swatch": "#1c2b41",
+          "image": "images/products/metal/deepnavy.png",
+          "imageDark": "images/products/metal/darkmodedeepnavy.png"
+        }
+      ]
+    },
+    {
+      "id": "wooden",
+      "name": "Wooden counter",
+      "shortName": "Wooden",
+      "description": "A wooden body turned and finished by hand, with a warm, soft click. The quietest of the three.",
+      "material": "Wood",
+      "price": 79,
+      "qtyLimit": 99,
+      "comingSoon": false,
+      "hidden": false,
+      "badge": "",
+      "specifications": [
+        {
+          "label": "Material",
+          "value": "Solid wood"
+        },
+        {
+          "label": "Dimensions",
+          "value": "45 × 28 × 13 mm"
+        },
+        {
+          "label": "Weight",
+          "value": "64 g"
+        },
+        {
+          "label": "Mechanism",
+          "value": "Single-stop click"
+        }
+      ],
+      "colors": [
+        {
+          "id": "walnut",
+          "name": "Walnut",
+          "swatch": "#6c4a33",
+          "image": "images/products/wooden/wooden1.png",
+          "imageDark": "images/products/wooden/darkmodewooden1.png"
+        },
+        {
+          "id": "oak",
+          "name": "Oak",
+          "swatch": "#c6a17a",
+          "image": "images/products/wooden/wooden2.png",
+          "imageDark": "images/products/wooden/darkmodewooden2.png"
+        }
+      ]
+    }
+  ],
+  "craft": {
+    "label": "Craft",
+    "title": "Made to be held.",
+    "lede": "Machined, weighted and finished by hand. Four details separate an instrument from a gadget: the click you hear, the metal you feel, the light you need, and the pocket it disappears into.",
+    "features": [
+      {
+        "id": "click",
+        "icon": "click",
+        "title": "Precision Click",
+        "text": "A crisp, quiet actuation with a single decisive stop. No rattle, no double counts."
+      },
+      {
+        "id": "last",
+        "icon": "shield",
+        "title": "Built to Last",
+        "text": "Solid housings, sealed seams and a mechanism tested far past its thousandth press."
+      },
+      {
+        "id": "light",
+        "icon": "light",
+        "title": "Illuminated Display",
+        "text": "A backlit face keeps the count readable in the dark, without disturbing the room."
+      },
+      {
+        "id": "pocket",
+        "icon": "pocket",
+        "title": "Pocket Elegant",
+        "text": "Slim enough to disappear into a pocket, weighted enough to feel like it belongs there."
+      }
+    ]
+  },
+  "notify": {
+    "title": "Online purchase opening soon",
+    "text": "The collection is being finished by hand. Leave your email and we will write once, quietly.",
+    "buttonLabel": "Notify me",
+    "thanks": "Thank you. We will be in touch when the collection opens.",
+    "error": "Please enter a valid email address."
+  },
+  "footer": {
+    "line": "Anam",
+    "links": [
+      {
+        "id": "collection",
+        "label": "Collection",
+        "href": "#collection",
+        "action": ""
+      },
+      {
+        "id": "craft",
+        "label": "Craft",
+        "href": "#craft",
+        "action": ""
+      },
+      {
+        "id": "cart",
+        "label": "Cart",
+        "href": "#",
+        "action": "cart"
+      }
+    ],
+    "copyright": "© 2026 Anam. All rights reserved.",
+    "priceNote": "All prices in UAE Dirham (AED)."
+  }
+}

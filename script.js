@@ -995,9 +995,9 @@
 
       if (button) button.classList.add('is-busy');
       try {
-        const response = await fetch('/api/notify', {
+        const response = await fetch('https://formspree.io/f/mqpbebjw', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ email: value }),
         });
         const payload = await response.json().catch(() => ({}));
@@ -1024,7 +1024,7 @@
      Init
      ---------------------------------------------------------------- */
   async function loadContent() {
-    const response = await fetch('/api/content', { cache: 'no-store' });
+    const response = await fetch('content.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('Content could not be loaded.');
     return response.json();
   }
