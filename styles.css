@@ -1,0 +1,1811 @@
+/* ============================================================
+   ANAM — design tokens
+   Pure black and white. Hierarchy comes from size, weight,
+   letter-spacing and space — never from colour or thick lines.
+   Motion values are set from MOTION in script.js.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   THEME DISSOLVE — the only place the timing is configured.
+   --theme-duration and --theme-ease drive the whole page: the
+   View Transition snapshot cross-fade, the fallback colour
+   tokens, the photographs and the sun/moon mark. theme.js
+   mirrors the two numbers for its guard timeout only.
+   ------------------------------------------------------------ */
+:root {
+  --theme-duration: 1.8s;
+  --theme-ease: cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+/* a phone has less distance to travel; still slow motion */
+@media (max-width: 760px) {
+  :root { --theme-duration: 1.2s; }
+}
+
+/* reduced motion: one short, plain fade */
+@media (prefers-reduced-motion: reduce) {
+  :root { --theme-duration: 0.3s; }
+}
+
+/* Colours as animatable tokens. A browser without View
+   Transitions interpolates these once, on :root, and every
+   colour and hairline derived from them follows in step. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --media-bg { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #000000; }
+@property --text-muted { syntax: "<color>"; inherits: true; initial-value: #595959; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #000000; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.12); }
+@property --line-strong { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.28); }
+@property --line-invert { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.28); }
+@property --nav-bg-solid { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --quote-accent { syntax: "<color>"; inherits: true; initial-value: #B89B5E; }
+
+:root {
+  /* palette — light */
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --media-bg: #FFFFFF;
+  --text: #000000;
+  --text-muted: #595959;
+  --border: var(--line);
+  --card-bg: transparent;
+  --input-bg: var(--bg);
+  --ink: #000000;
+  --ink-70: #000000;
+  --ink-55: #000000;
+  --line: rgba(0, 0, 0, 0.12);
+  --line-strong: rgba(0, 0, 0, 0.28);
+  --line-invert: rgba(255, 255, 255, 0.28);
+  --quote-accent: #B89B5E;
+  --nav-bg-solid: #FFFFFF;
+  --nav-h: 84px;
+
+  /* motion — overwritten once by MOTION in script.js */
+  --m-ease: cubic-bezier(0.45, 0, 0.15, 1);
+  --m-reveal: 1.4s;
+  --m-stagger: 150ms;
+  --m-image: 1.6s;
+  --m-swap: 900ms;
+  --m-fill: 700ms;
+
+  /* type */
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Jost", "Inter", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* product photography — one continuous (squircle) corner */
+  --r-media: clamp(18px, 1.8vw, 26px);
+  --r-media-sm: 11px;
+
+  /* layout */
+  --shell: 1440px;
+  --gutter: clamp(1.5rem, 5vw, 5rem);
+  --space: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+/* palette — dark */
+[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #000000;
+  --media-bg: #000000;
+  --text: #FFFFFF;
+  --text-muted: #A6A6A6;
+  --border: var(--line);
+  --card-bg: transparent;
+  --input-bg: var(--bg);
+  --ink: #FFFFFF;
+  --ink-70: #FFFFFF;
+  --ink-55: #FFFFFF;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --line-invert: rgba(0, 0, 0, 0.28);
+  --quote-accent: #C9AC72;
+  --nav-bg-solid: #000000;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* the glide writes one position per frame; CSS easing on each write would
+   fight it, so anchoring stays instant only while the wheel is moving */
+html.is-gliding { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, blockquote, ul, ol, figure, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* photographs, marks and controls never start a native drag (no ghost image) */
+img,
+.logo,
+.hero .btn,
+a,
+button {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+img,
+.logo,
+.hero__media {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--ink); color: var(--bg); }
+
+/* one hairline focus ring, only for keyboard users */
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.svg-defs { position: absolute; overflow: hidden; }
+
+.shell {
+  width: min(var(--shell), 100%);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.logo { display: block; width: clamp(92px, 9.5vw, 138px); height: auto; color: currentColor; }
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 400;
+}
+.label::before {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.3;
+  flex: none;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.section-sub,
+.lede {
+  max-width: 46ch;
+  color: var(--ink);
+  font-weight: 300;
+  font-size: clamp(0.94rem, 1.05vw, 1.02rem);
+  line-height: 1.8;
+}
+
+/* ============================================================
+   Buttons — one slow, soft fill
+   ============================================================ */
+.btn {
+  --btn-line: var(--line);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.75rem;
+  min-width: 8.4rem;
+  border: 1px solid var(--btn-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--m-fill) var(--m-ease), border-color var(--m-fill) var(--m-ease);
+}
+.btn > span { position: relative; z-index: 2; }
+.btn, .btn:visited, .btn:hover, .btn:focus, .btn:focus-visible { text-decoration: none; }
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--m-fill) var(--m-ease);
+}
+.btn:hover::before,
+.btn:focus-visible::before { transform: scaleX(1); }
+.btn:hover,
+.btn:focus-visible { color: var(--bg); border-color: var(--ink); }
+
+.btn--solid { background: transparent; }
+.btn--line { padding: 0.75rem 1.4rem; min-width: 0; }
+
+/* Notify me answers the pointer like Add to Cart: no fill sweep, just a
+   plain opacity fade on the same timing */
+.btn--notify::before { display: none; }
+.btn--notify { transition: opacity var(--m-fill) var(--m-ease); }
+.btn--notify:hover,
+.btn--notify:focus-visible {
+  color: var(--ink);
+  border-color: var(--btn-line);
+}
+.btn--notify:hover { opacity: 0.55; }
+
+.btn:disabled,
+.btn--soon,
+.btn--checkout {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* disabled purchase button: solid ink on the page colour, hairline border */
+.product__actions .btn--soon {
+  opacity: 1;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+.btn:disabled::before,
+.btn--soon::before { display: none; }
+.btn--soon { padding-block: 0.8rem; font-size: 0.62rem; }
+
+/* ============================================================
+   Loader
+   ============================================================ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #000000;
+  transition: opacity 1s var(--m-ease), visibility 1s var(--m-ease);
+}
+.loader__mark { width: min(46vw, 380px); color: #FFFFFF; opacity: 0; animation: markIn 1.4s var(--m-ease) 0.15s forwards; }
+.loader__mark .logo { width: 100%; }
+.loader.is-leaving { opacity: 0; visibility: hidden; }
+@keyframes markIn {
+  from { opacity: 0; }
+  to { opacity: 0.92; }
+}
+
+/* ============================================================
+   Navigation — one hairline, nothing else
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--nav-bg-solid);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+}
+body.is-loaded .nav {
+  opacity: 1;
+  transition: opacity var(--m-reveal) var(--m-ease);
+}
+
+.nav__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem var(--gutter);
+  transition: padding var(--m-swap) var(--m-ease);
+}
+.nav.is-scrolled .nav__inner { padding-block: 1.05rem; }
+
+.nav__left { display: flex; align-items: center; gap: clamp(1.1rem, 2.2vw, 2rem); }
+.nav__link {
+  position: relative;
+  padding: 0.4rem 0;
+  color: var(--text);
+  font-size: 0.63rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 1;
+  transition: opacity var(--m-fill) var(--m-ease);
+}
+.nav__link:hover,
+.nav__link:focus-visible { opacity: 0.55; }
+
+.nav__logo { justify-self: center; color: var(--text); text-decoration: none; }
+.nav__logo .logo { transition: transform var(--m-swap) var(--m-ease); }
+.nav.is-scrolled .nav__logo .logo { transform: scale(0.93); }
+
+.nav__right { display: flex; align-items: center; justify-content: flex-end; gap: clamp(0.6rem, 1.4vw, 1rem); }
+
+/* bare theme toggle: an icon, no circle, no border */
+.theme-toggle {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 40px;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+/* the mark turns a quarter turn as it swaps, with the same timing */
+.theme-toggle .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.86); }
+.theme-toggle .icon-moon { opacity: 1; transform: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.86); }
+
+.cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cart-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.cart-btn__count {
+  min-width: 1.15rem;
+  height: 1.15rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  line-height: 1;
+}
+.cart-btn__count.is-zero { display: none; }
+.cart-btn__count.is-pop { animation: badgePop 0.75s var(--m-ease); }
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================
+   Hero — full-bleed photo, still unless the mouse moves
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: min(calc(100vw * 0.5625), calc(100svh - var(--nav-h)));
+  min-height: 22rem;
+  background: #000000;
+  color: #FFFFFF;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* the photo layer: absolutely full-bleed, moved at most 12px */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.hero__swap {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--m-image) var(--m-ease) 0.25s;
+}
+body.is-loaded .hero__swap { opacity: 1; }
+
+.hero__swap .swap__img { object-fit: cover; object-position: center; }
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 90% at 88% 46%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.16) 55%, transparent 80%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1) 40%, transparent 65%);
+}
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.4) 100%);
+}
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* monochrome at low opacity: a blend mode here re-composites the whole
+     hero on every pointer move and is what made the glide stutter */
+  opacity: 0.07;
+  filter: grayscale(1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.hero__content {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: var(--gutter);
+  transform: translateY(-50%);
+  width: min(100% - 2 * var(--gutter), 32rem);
+  text-align: right;
+}
+.hero__quote {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+.hero__line { display: block; }
+/* the quote keeps its colours — the only colour in the interface */
+.hero__quote em,
+.hero__quote .word__in--accent { font-style: italic; color: var(--quote-accent); }
+
+.hero__actions {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(1.6rem, 4.5vh, 2.8rem);
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+  opacity: 0;
+  transition: opacity var(--m-reveal) var(--m-ease) 0.9s;
+}
+body.is-loaded .hero__actions { opacity: 1; }
+
+/* ------------------------------------------------------------
+   Hero buttons — liquid glass: a fixed translucent pane, a
+   specular rim, and a light that follows the pointer.
+
+   Only transform, opacity and border-color ever animate. The pane
+   gradient and its shadows are static, so hovering never repaints
+   or re-blurs the layer — that re-raster is what flashed square
+   corners in Firefox. backdrop-filter is gone: over this dark
+   photo a translucent gradient reads the same and costs no blur.
+   The pointer light is one pre-painted disc moved by transform.
+   ------------------------------------------------------------ */
+.hero .btn {
+  --x: 0px;
+  --y: 0px;
+  min-width: 9.5rem;
+  justify-content: center;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 46%, rgba(255, 255, 255, 0.10) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.38);
+  isolation: isolate;
+  transform: translateZ(0);
+  will-change: transform;
+  transition:
+    transform var(--m-fill) var(--m-ease),
+    opacity var(--m-fill) var(--m-ease),
+    border-color var(--m-fill) var(--m-ease);
+  -webkit-user-drag: none;
+  user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* the hover lift, on its own layer: opacity only, never a repaint */
+.hero .btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 46%, rgba(255, 255, 255, 0.14) 100%);
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transition: opacity var(--m-fill) var(--m-ease);
+}
+
+/* the pointer light: one pre-painted disc, moved with translate3d */
+.hero .btn::before {
+  content: "";
+  position: absolute;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 20rem;
+  height: 13rem;
+  margin: -6.5rem 0 0 -10rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.10) 42%,
+    rgba(255, 255, 255, 0) 72%);
+  opacity: 0.2;
+  pointer-events: none;
+  transform: translate3d(var(--x, 0px), var(--y, 0px), 0);
+  will-change: transform, opacity;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transition: opacity var(--m-fill) var(--m-ease);
+}
+.hero .btn:hover::before,
+.hero .btn:focus-visible::before {
+  opacity: 1;
+  transform: translate3d(var(--x, 0px), var(--y, 0px), 0);
+}
+.hero .btn:hover::after,
+.hero .btn:focus-visible::after { opacity: 1; }
+
+/* the label keeps its colour: only the rim and the lift answer the pointer */
+.hero .btn:hover,
+.hero .btn:focus-visible {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.52);
+  transform: translate3d(0, -1px, 0) scale(1.014);
+}
+.hero .btn:active { transform: translate3d(0, 0, 0) scale(0.986); }
+
+/* ============================================================
+   Images — light photo ↔ dark photo crossfade
+   ============================================================ */
+.swap { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.swap__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.swap__img--light { opacity: 1; }
+.swap__img--dark { opacity: 0; }
+[data-theme="dark"] .swap__img--light { opacity: 0; }
+[data-theme="dark"] .swap__img--dark { opacity: 1; }
+.swap__img:not([src]) { display: none; }
+
+/* a photograph laid over the current one while a hovered swatch
+   dissolves into it — no dip, no flash */
+.swap__img--ghost { z-index: 2; }
+.swap .swap__img--ghost,
+[data-fade] .swap .swap__img--ghost { opacity: 0; transition: opacity var(--m-fill) var(--m-ease); }
+.swap .swap__img--ghost.is-visible,
+[data-fade] .swap .swap__img--ghost.is-visible { opacity: 1; }
+
+/* colour change: the photo slides out, the new one slides in from the far side */
+.swap {
+  transition: transform calc(var(--m-swap) / 2) var(--m-ease);
+}
+.swap.is-out { transform: translate3d(-100%, 0, 0); }
+.swap.is-pre-in {
+  transition: none;
+  transform: translate3d(100%, 0, 0);
+}
+
+/* ============================================================
+   Slow fades in, no slides
+   ============================================================ */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity var(--m-reveal) var(--m-ease);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal].is-in { opacity: 1; }
+
+/* quote words fade in one after another */
+.word { display: inline-block; }
+.word__in {
+  display: inline-block;
+  opacity: 0;
+  transition: opacity var(--m-reveal) var(--m-ease);
+}
+body.is-loaded .hero__quote .word__in { opacity: 1; }
+.hero__quote .word__in { transition-delay: calc(0.55s + var(--i, 0) * 160ms); }
+
+/* images fade in, barely scaling */
+[data-fade] { opacity: 0; }
+[data-fade].is-ready {
+  opacity: 1;
+  transition: opacity var(--m-image) var(--m-ease);
+}
+[data-fade] .swap .swap__img {
+  transform: scale(1.03);
+  transition: transform var(--m-image) var(--m-ease);
+}
+[data-fade].is-ready .swap .swap__img { transform: none; }
+
+/* ============================================================
+   Product imagery — one smooth corner everywhere
+   corner-shape gives the continuous curve of the counter's own
+   shell; engines without it fall back to a plain round corner.
+   ============================================================ */
+.card__media,
+.product__media,
+.cart-item__thumb {
+  border-radius: var(--r-media);
+  corner-shape: squircle;
+}
+.cart-item__thumb {
+  border-radius: var(--r-media-sm);
+}
+
+/* ============================================================
+   Collection — borderless editorial grid
+   ============================================================ */
+.collection {
+  padding: clamp(2.8rem, 5.2vw, 5.4rem) 0 clamp(2rem, 4vw, 3rem);
+  background: var(--bg);
+  scroll-margin-top: 1.2rem;
+}
+.section-head { display: grid; gap: 0.95rem; max-width: 54rem; }
+.section-head .label { margin-bottom: 0.4rem; }
+.section-head .section-sub { margin-top: 0.6rem; }
+
+/* the section keeps the full page width; the pieces themselves stay small,
+   so the row is spread out with air between the cards instead */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 19.4rem));
+  justify-content: space-between;
+  column-gap: clamp(1.8rem, 3.4vw, 3.2rem);
+  row-gap: clamp(2.6rem, 4vw, 3.8rem);
+  width: 100%;
+  margin-top: clamp(1.6rem, 2.2vw, 2.2rem);
+}
+
+/* shorter laptop screens: a slightly smaller row keeps all three pieces in view */
+@media (min-width: 900px) and (max-height: 820px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 17.4rem)); }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 0;
+  padding: 0;
+  border-radius: var(--r-media);
+  /* the photo rounds and clips itself in .card__media; clipping the
+     card here cut the first colour swatch with the corner curve */
+}
+
+/* one link covers the card; swatches sit above it */
+.card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  text-decoration: none;
+  color: transparent;
+  border-radius: 1px;
+}
+.card__link:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+.card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--card-bg);
+  margin: 0;
+  border-radius: var(--r-media);
+}
+.card__media .swap { position: absolute; inset: 0; }
+/* Hover cue lives on the name, not the photo: scaling a large photo under a
+   difference-blended caption forces a full re-raster every frame. */
+.card:hover .card__name, .card:focus-within .card__name { opacity: 0.6; }
+
+/* the tiny, discreet disclaimer on every product photo */
+.img-note {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.6rem;
+  z-index: 3;
+  margin: 0;
+  max-width: 15rem;
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  mix-blend-mode: difference;
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 1.15rem;
+}
+.card__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1.5vw, 1.42rem);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  transition: opacity var(--m-fill) var(--m-ease);
+}
+.card__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+.card__price span { font-size: 0.82em; letter-spacing: 0.1em; }
+
+/* small colour swatches under each card */
+.swatches {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.72rem;
+  padding-top: 0.5rem;
+}
+.swatch {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--swatch, #000000);
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.28);
+  cursor: pointer;
+  transition: box-shadow var(--m-fill) var(--m-ease);
+}
+.swatch::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.swatches .swatch:hover { box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.55); }
+.swatch.is-active { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px var(--ink); }
+/* on the product page only the clicked colour is ringed — the pointer leaves no mark */
+.swatch:focus-visible { outline: 1px solid var(--ink); outline-offset: 5px; }
+
+/* placeholder when a photo is missing */
+.card__media--placeholder { display: grid; place-items: center; }
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--media-bg);
+}
+.placeholder__logo { width: min(44%, 150px); height: auto; color: var(--ink); opacity: 0.4; }
+.placeholder__name { font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); }
+.placeholder__note { font-size: 0.55rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); opacity: 0.6; }
+
+/* ============================================================
+   Notify (coming-soon form)
+   ============================================================ */
+.notify {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+  margin-top: clamp(3rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 3.5vw, 2.8rem);
+  border-top: 1px solid var(--line);
+}
+.notify__copy { max-width: 44ch; }
+.notify__title { font-family: var(--font-display); font-size: clamp(1.25rem, 1.8vw, 1.55rem); line-height: 1.3; color: var(--text); }
+.notify__text { margin-top: 0.5rem; font-size: 0.85rem; line-height: 1.7; color: var(--text-muted); }
+.notify__contact { margin-top: 0.5rem; font-size: 0.85rem; line-height: 1.7; color: var(--text-muted); }
+.notify__contact a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  transition: opacity var(--m-fill) var(--m-ease);
+}
+.notify__contact a:hover,
+.notify__contact a:focus-visible { opacity: 0.55; }
+.notify__form { min-width: min(100%, 320px); }
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 280px;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color var(--m-fill) var(--m-ease);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  background: var(--input-bg);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.92rem;
+}
+.field input::placeholder { color: var(--text-muted); }
+.field input:focus { outline: none; }
+.field.is-invalid { border-color: var(--ink); border-bottom-width: 1px; }
+.notify__error { margin-top: 0.7rem; font-size: 0.75rem; color: var(--ink); }
+.notify__done { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--ink); }
+.btn.is-busy { opacity: 0.5; pointer-events: none; }
+
+/* ============================================================
+   Craft
+   ============================================================ */
+.craft { padding: clamp(2rem, 4vw, 3rem) 0; background: var(--bg); }
+.craft__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+.craft__intro { display: grid; gap: 1.4rem; }
+.craft__intro .section-title { max-width: 12ch; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 3vw, 2.8rem) clamp(1.5rem, 3.5vw, 3.2rem);
+}
+.feature__icon { display: block; width: 1.9rem; height: 1.9rem; margin-bottom: 1.05rem; color: var(--ink); opacity: 0.75; }
+.feature__icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.feature h3 { font-size: 0.66rem; font-weight: 400; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); }
+.feature p { margin-top: 0.6rem; font-size: 0.88rem; line-height: 1.75; color: var(--ink); font-weight: 300; }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+  padding: clamp(3rem, 5vw, 4.5rem) 0 2.4rem;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.footer__inner { display: grid; justify-items: center; gap: 1.4rem; text-align: center; }
+.footer__logo { width: clamp(96px, 10vw, 126px); color: var(--ink); }
+.footer__line { font-family: var(--font-display); font-style: italic; font-size: 1.08rem; color: var(--ink); }
+.footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.8rem; }
+.footer__links a {
+  color: var(--text);
+  font-size: 0.63rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 1;
+  transition: opacity var(--m-fill) var(--m-ease);
+}
+.footer__links a:hover,
+.footer__links a:focus-visible { opacity: 0.55; }
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 1.8rem;
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  font-weight: 300;
+}
+.footer__concept { max-width: 46ch; font-size: 0.7rem; line-height: 1.75; color: var(--ink); opacity: 0.8; }
+
+/* the address and the Instagram handle, above the copyright line */
+.footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 0.2rem;
+}
+.footer__contact a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: lowercase;
+  text-decoration: none;
+}
+.footer__contact-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* a hairline fades in under the text, on a real mouse only */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .footer__contact a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--m-fill) var(--m-ease);
+  }
+  .footer__contact a:hover::after,
+  .footer__contact a:focus-visible::after { opacity: 1; }
+}
+/* it fades in like the rest of the footer, with no rise */
+[data-reveal].footer__contact { transform: none; }
+
+/* ============================================================
+   Cart drawer
+   ============================================================ */
+.cart-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s var(--m-ease), visibility 0.6s var(--m-ease);
+}
+.cart-scrim.is-open { opacity: 1; visibility: visible; }
+
+.cart {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  z-index: 80;
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  color: var(--ink);
+  transform: translateX(100%);
+  transition: transform var(--m-swap) var(--m-ease);
+}
+.cart.is-open { transform: none; }
+
+.cart__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.9rem 1.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.cart__title { font-family: var(--font-display); font-weight: 300; font-size: 1.9rem; line-height: 1.1; }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--m-fill) var(--m-ease);
+}
+.icon-btn:hover { border-color: var(--ink); }
+.icon-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1; }
+
+.cart__body { flex: 1; overflow-y: auto; padding: 1.4rem 1.8rem; }
+.cart__empty {
+  padding: 2.5rem 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--ink);
+  opacity: 0.7;
+}
+.cart__items { display: grid; gap: 1.4rem; }
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.cart-item__thumb {
+  position: relative;
+  width: 64px;
+  height: 76px;
+  overflow: hidden;
+  background: var(--media-bg);
+}
+.cart-item__thumb .swap { position: absolute; inset: 0; }
+.cart-item__placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); background: var(--media-bg); }
+.cart-item__placeholder .logo { width: 70%; opacity: 0.4; }
+.cart-item__name { font-size: 0.82rem; line-height: 1.45; color: var(--ink); }
+.cart-item__colour { margin-top: 0.2rem; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); opacity: 0.75; }
+.cart-item__unit { margin-top: 0.2rem; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink); opacity: 0.75; }
+.cart-item__controls { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.7rem; }
+.cart-item__remove {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--m-fill) var(--m-ease);
+}
+.cart-item__remove:hover { border-color: var(--ink); }
+.cart-item__line { align-self: start; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); white-space: nowrap; }
+.cart-item__line span { font-size: 0.85em; letter-spacing: 0.08em; opacity: 0.8; }
+
+.cart__foot { padding: 1.6rem 1.8rem; border-top: 1px solid var(--line); background: var(--surface); }
+.cart__row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; }
+.cart__row-label { font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); opacity: 0.75; }
+.cart__row-val { display: inline-flex; align-items: baseline; gap: 0.4em; font-family: var(--font-mono); font-size: 0.9rem; color: var(--ink); }
+.cart__row-val .money__cur { font-size: 0.72em; letter-spacing: 0.1em; opacity: 0.75; }
+.cart__row--total { margin-top: 0.6rem; padding-top: 0.6rem; }
+.cart__row-val--total { font-size: 1.35rem; }
+.cart__note { margin-top: 0.9rem; font-size: 0.7rem; color: var(--ink); opacity: 0.75; }
+.btn--checkout { width: 100%; margin-top: 1.1rem; }
+.cart__disclaimer { margin-top: 0.8rem; text-align: center; font-size: 0.66rem; line-height: 1.6; color: var(--ink); opacity: 0.7; }
+
+/* quantity stepper — the one stronger hairline */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  height: 2.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  transition: border-color var(--m-fill) var(--m-ease);
+}
+.qty__btn {
+  width: 2.2rem;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity var(--m-fill) var(--m-ease);
+}
+.qty__btn:hover { opacity: 0.55; }
+.qty__val {
+  min-width: 1.8rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+/* the number is also a field: type it, then press Enter or leave the box */
+.qty__input {
+  width: 2.2rem;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+  cursor: text;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.qty__input::-webkit-outer-spin-button,
+.qty__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty__input:focus { outline: none; }
+.qty__input:focus-visible { outline: 1px solid var(--ink); outline-offset: -3px; }
+.qty:focus-within { border-color: var(--ink); }
+.qty--sm { height: 2rem; }
+.qty--sm .qty__btn { width: 1.85rem; font-size: 0.85rem; }
+.qty--sm .qty__val { min-width: 1.5rem; font-size: 0.78rem; }
+
+/* rolling digits for money values */
+.money__val { display: inline-flex; align-items: baseline; }
+.od { display: inline-block; overflow: hidden; line-height: 1.15; }
+.od__in { display: inline-block; }
+.is-rolling .od__in[data-changed] { animation: odIn 0.65s var(--m-ease) calc(var(--i, 0) * 45ms) both; }
+@keyframes odIn {
+  from { transform: translateY(70%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+body.is-locked { overflow: hidden; }
+
+/* ============================================================
+   Toast — neutral, no accent
+   ============================================================ */
+.toast {
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 140%);
+  transition: transform var(--m-swap) var(--m-ease), opacity var(--m-swap) var(--m-ease), visibility var(--m-swap) var(--m-ease);
+  pointer-events: none;
+}
+.toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* ============================================================
+   Theme dissolve — the whole page changes as one piece
+
+   View Transitions photographs the page, swaps the theme, and
+   cross-fades the two photographs. Being one snapshot, the
+   background, type, logo, icons, hairlines, buttons and both
+   versions of every photograph change at exactly the same
+   moment, for exactly the same time. No overlay, no circular
+   reveal, no clip-path — and mix-blend-mode normal instead of
+   the default plus-lighter, which washed the middle of the fade
+   out toward a bright grey flash.
+   ============================================================ */
+html { view-transition-name: root; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--theme-duration);
+  animation-timing-function: var(--theme-ease);
+  mix-blend-mode: normal;
+}
+
+/* a second press while the dissolve is running is ignored */
+html.is-dissolving #themeToggle { pointer-events: none; }
+
+/* Browsers without View Transitions: the tokens registered
+   above interpolate once on :root, so every colour and hairline
+   derived from them, and the light/dark image pairs' opacity,
+   move together with the same duration and the same ease. Only
+   colour and opacity animate. */
+@supports not (view-transition-name: root) {
+  :root {
+    transition:
+      --bg var(--theme-duration) var(--theme-ease),
+      --surface var(--theme-duration) var(--theme-ease),
+      --media-bg var(--theme-duration) var(--theme-ease),
+      --text var(--theme-duration) var(--theme-ease),
+      --text-muted var(--theme-duration) var(--theme-ease),
+      --ink var(--theme-duration) var(--theme-ease),
+      --line var(--theme-duration) var(--theme-ease),
+      --line-strong var(--theme-duration) var(--theme-ease),
+      --line-invert var(--theme-duration) var(--theme-ease),
+      --nav-bg-solid var(--theme-duration) var(--theme-ease),
+      --quote-accent var(--theme-duration) var(--theme-ease);
+  }
+
+  .swap__img,
+  [data-fade] .swap .swap__img {
+    transition:
+      opacity var(--theme-duration) var(--theme-ease),
+      transform var(--m-image) var(--m-ease);
+  }
+
+  .theme-toggle svg {
+    transition:
+      opacity var(--theme-duration) var(--theme-ease),
+      transform var(--theme-duration) var(--theme-ease);
+  }
+}
+
+/* ============================================================
+   Product detail page
+   ============================================================ */
+.product {
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(4rem, 7vw, 6rem);
+  background: var(--bg);
+}
+
+/* notify-me form under the product detail — same block as the collection page */
+.product-notify { padding: 0 0 clamp(3rem, 6vw, 5rem); background: var(--bg); }
+.product-notify .notify { margin-top: 0; }
+.product__back {
+  display: inline-block;
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+  color: var(--ink);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 1;
+  transition: opacity var(--m-fill) var(--m-ease);
+}
+.product__back:hover { opacity: 0.55; }
+
+.product__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  gap: clamp(2.4rem, 5vw, 5.5rem);
+  align-items: start;
+}
+.product__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--card-bg);
+  max-width: 560px;
+  border-radius: var(--r-media);
+}
+.product__media .swap { position: absolute; inset: 0; }
+
+/* dark mode only: a black vignette settling the product photo into the page */
+[data-theme="dark"] .product__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(115% 105% at 50% 46%, rgba(0, 0, 0, 0) 46%, rgba(0, 0, 0, 0.32) 76%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.product__panel {
+  position: sticky;
+  top: calc(var(--nav-h) + 2rem);
+  display: grid;
+  align-content: start;
+  gap: 1.4rem;
+  padding-top: 0.5rem;
+}
+.product__head { display: grid; gap: 0.7rem; }
+.product__name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.product__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.product__price span { font-size: 0.66em; letter-spacing: 0.12em; opacity: 0.8; }
+
+/* colour selector */
+.colour { display: grid; gap: 0.9rem; }
+.colour__label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.colour__label span { letter-spacing: 0.04em; text-transform: none; font-size: 0.86rem; font-family: var(--font-sans); }
+.colour__swatches { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+.product__desc { font-size: 0.95rem; line-height: 1.8; color: var(--ink); font-weight: 300; max-width: 46ch; }
+.product__material { font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink); opacity: 0.8; }
+
+/* accordions — animated height, hairline dividers */
+.accordions { border-top: 1px solid var(--line); margin-top: 0.6rem; }
+.acc { border-bottom: 1px solid var(--line); }
+.acc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.acc__icon { position: relative; width: 11px; height: 11px; flex: none; }
+.acc__icon::before,
+.acc__icon::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: currentColor;
+  transition: transform var(--m-fill) var(--m-ease);
+}
+.acc__icon::after { transform: rotate(90deg); }
+.acc__head[aria-expanded="true"] .acc__icon::after { transform: rotate(0deg); }
+
+.acc__panel {
+  overflow: hidden;
+  height: 0;
+  transition: height var(--m-fill) var(--m-ease);
+}
+.acc__inner { padding: 0 0 1.5rem; }
+.acc__inner p { font-size: 0.9rem; line-height: 1.8; color: var(--ink); font-weight: 300; max-width: 46ch; }
+
+.spec { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0 0.4rem; border-top: 1px solid var(--line); }
+.spec:first-child { border-top: 0; padding-top: 0.2rem; }
+.spec dt { font-size: 0.8rem; color: var(--ink); }
+.spec dd { margin: 0; font-size: 0.8rem; text-align: right; color: var(--ink); opacity: 0.85; }
+
+.product__buy { display: grid; gap: 1rem; }
+.product__row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.product__line { font-family: var(--font-mono); font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+.product__line span { font-size: 0.66em; letter-spacing: 0.12em; opacity: 0.8; }
+.product__actions { display: grid; gap: 0.7rem; }
+.product__actions .btn { width: 100%; }
+
+/* add-to-cart and coming-soon: a plain opacity shift, no fill sweep */
+.product__actions .btn::before { display: none; }
+.product__actions .btn {
+  --btn-line: var(--line-strong);
+  transition: opacity var(--m-fill) var(--m-ease);
+}
+.product__actions .btn:hover,
+.product__actions .btn:focus-visible {
+  color: var(--ink);
+  border-color: var(--btn-line);
+}
+.product__actions .btn:hover { opacity: 0.55; }
+.product__actions .btn:disabled:hover { opacity: 0.72; }
+
+/* one class for both purchase buttons, so they cannot drift apart */
+.product__actions .btn--buy:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* desktop: add-to-cart and coming-soon are the same button in every
+   respect — size, hairline, radius, type, centring. Only the cursor
+   and the disabled state set them apart. Both sit on the same
+   integer type size, so neither picks up fractional glyph fringes. */
+@media (min-width: 761px) {
+  .product__actions { gap: 12px; }
+  .product__actions .btn--buy {
+    --btn-line: var(--line-strong);
+    width: 100%;
+    height: 52px;
+    min-height: 52px;
+    min-width: 0;
+    padding: 0 1.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-align: center;
+    text-transform: uppercase;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+    filter: none;
+    text-shadow: none;
+    mix-blend-mode: normal;
+    transform: none;
+    will-change: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* the last letter carries its own trailing space; pull it back so the
+     word itself is optically centred rather than the glyph run */
+  .product__actions .btn--buy > span {
+    display: inline-block;
+    margin-right: -0.2em;
+    text-align: center;
+  }
+  /* hovering either button dims it by the same amount */
+  .product__actions .btn--buy:hover,
+  .product__actions .btn--buy:disabled:hover { opacity: 0.55; }
+}
+.product__note { font-size: 0.7rem; line-height: 1.7; color: var(--ink); opacity: 0.75; }
+
+/* ============================================================
+   Data-driven niceties
+   ============================================================ */
+[hidden] { display: none !important; }
+
+@media (max-width: 1180px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 19.4rem));
+    justify-content: center;
+  }
+}
+
+@media (max-width: 960px) {
+  .product__grid { grid-template-columns: 1fr; }
+  .product__panel { position: static; }
+  .product__media { max-width: 620px; }
+  .craft__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  :root { --nav-h: 72px; }
+
+  .nav__left { display: none; }
+  /* keep the wordmark centred even though the left links are hidden */
+  .nav__logo { grid-column: 2; }
+  .nav__right { grid-column: 3; }
+
+  /* the hero keeps its full width; cover crops the sides only, so the
+     visible window is shifted left to keep the counter in frame */
+  .hero {
+    height: calc(100svh - var(--nav-h) - 1rem);
+    min-height: 30rem;
+  }
+  .hero__swap .swap__img { object-position: 12% 50%; }
+  .hero__content {
+    top: auto;
+    bottom: clamp(7rem, 16vh, 9rem);
+    right: var(--gutter);
+    left: var(--gutter);
+    width: auto;
+    transform: none;
+    text-align: left;
+  }
+  .hero__quote { font-size: clamp(2.3rem, 8.6vw, 3.4rem); }
+  .hero__scrim {
+    background:
+      linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.25) 50%, transparent 78%),
+      radial-gradient(120% 90% at 40% 30%, transparent 40%, rgba(0, 0, 0, 0.3) 100%);
+  }
+
+  .cards { grid-template-columns: 1fr; row-gap: 3rem; }
+  .section-title { font-size: clamp(2.2rem, 8vw, 3rem); }
+
+  .features { grid-template-columns: 1fr; gap: 2.2rem; }
+  .notify { flex-direction: column; align-items: flex-start; }
+  .notify__form { width: 100%; }
+  .field { min-width: 0; width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .nav__logo .logo { width: 84px; }
+  .theme-toggle { width: 2.3rem; height: 2.3rem; }
+  .hero__quote { font-size: clamp(2.1rem, 10vw, 2.9rem); }
+  .hero__actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero__actions .btn { width: 100%; min-width: 0; }
+  .cart__head, .cart__foot { padding: 1.2rem; }
+  .cart__body { padding: 1.2rem; }
+  .toast { bottom: 1.2rem; max-width: calc(100% - 2rem); }
+  .img-note { font-size: 8px; right: 0.5rem; bottom: 0.5rem; max-width: 10rem; }
+}
+
+/* ============================================================
+   Mobile edition — phones only (≤ 760px). Desktop untouched.
+   ============================================================ */
+@media (max-width: 760px) {
+  :root {
+    --gutter: 1.15rem;
+    --nav-h: 72px;
+  }
+
+  /* ---- nav: slim, frosted, hairline ---- */
+  .nav {
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+  .nav__inner { padding: 0.85rem var(--gutter); gap: 0.5rem; transition: padding var(--m-swap) var(--m-ease); }
+  .nav__logo .logo { width: 78px; }
+  .nav__right { gap: 0.3rem; }
+  .theme-toggle { width: 2.6rem; height: 2.6rem; }
+  .cart-btn { padding: 0.5rem 0.15rem; }
+  .cart-btn svg { width: 20px; height: 20px; }
+  .nav.is-scrolled .nav__inner { padding-block: 0.55rem; }
+
+  /* ---- hero: bottom-anchored, stacked glass buttons ---- */
+  .hero { height: calc(100svh - var(--nav-h)); min-height: 33rem; }
+  .hero__swap .swap__img { object-position: 18% 50%; }
+  .hero__scrim {
+    background:
+      linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.52) 34%, rgba(0, 0, 0, 0.1) 64%, transparent 84%),
+      radial-gradient(120% 80% at 30% 30%, transparent 35%, rgba(0, 0, 0, 0.35) 100%);
+  }
+  .hero__content {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(clamp(9rem, 22svh, 11.5rem) + env(safe-area-inset-bottom));
+    width: auto;
+  }
+  .hero__quote { font-size: clamp(2.6rem, 11.5vw, 3.6rem); line-height: 1.02; }
+  .hero__actions {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(1.3rem + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+  .hero__actions .btn { width: 100%; min-width: 0; padding-block: 1.02rem; letter-spacing: 0.26em; }
+  /* no hover on touch, so the glass rests stronger here than on desktop */
+  .hero .btn {
+    border-color: rgba(255, 255, 255, 0.30);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.10) 100%);
+  }
+  .hero .btn::before { opacity: 0.4; }
+
+  /* ---- collection ---- */
+  .collection { padding-top: 2.4rem; padding-bottom: 3.4rem; }
+  .section-head { gap: 0.8rem; max-width: none; }
+  .label { font-size: 0.6rem; letter-spacing: 0.3em; gap: 0.7rem; }
+  .label::before { width: 1.3rem; }
+  .section-title { font-size: clamp(2.3rem, 9.5vw, 3rem); line-height: 1.02; }
+  .section-sub { font-size: 0.95rem; line-height: 1.75; }
+  .cards { grid-template-columns: 1fr; row-gap: 2.4rem; margin-top: 1.6rem; }
+  .card__body { display: grid; gap: 0.35rem; padding-top: 0.85rem; }
+  .card__name { font-size: 1.3rem; }
+  .card__price { font-size: 0.9rem; }
+  .swatches { gap: 0.85rem; padding-top: 0.55rem; }
+  .swatch { width: 20px; height: 20px; }
+  .swatch::before { inset: -8px; }
+  .notify { gap: 1.2rem; padding-top: 1.6rem; }
+
+  /* ---- a gentle rise instead of a plain fade, phone only ---- */
+  [data-reveal] {
+    transform: translate3d(0, 14px, 0);
+    transition: opacity var(--m-reveal) var(--m-ease), transform var(--m-reveal) var(--m-ease);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-reveal].is-in { transform: none; }
+
+  /* tactile press feedback */
+  .btn, .swatch, .qty__btn, .theme-toggle, .cart-btn, .icon-btn {
+    transition: opacity var(--m-fill) var(--m-ease), transform 140ms var(--m-ease), border-color var(--m-fill) var(--m-ease);
+  }
+  .btn:active, .swatch:active, .qty__btn:active,
+  .theme-toggle:active, .cart-btn:active, .icon-btn:active { transform: scale(0.97); }
+
+  /* ---- product page ---- */
+  .product { padding: 0.9rem 0 1rem; }
+  .product__back { margin-bottom: 1rem; font-size: 0.58rem; }
+  .product__grid { gap: 1.4rem; }
+  .product__media {
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    margin-inline: calc(var(--gutter) * -1);
+    touch-action: pan-y;
+  }
+  .product__panel { gap: 1.15rem; padding-top: 0; }
+  .product__name { font-size: clamp(2.2rem, 9vw, 2.8rem); }
+  .product__price { font-size: 1rem; }
+  .colour__swatches { gap: 1rem; }
+  .colour__swatches .swatch { width: 26px; height: 26px; }
+  .colour__swatches .swatch::before { inset: -9px; }
+  .product__desc { font-size: 0.94rem; }
+  .acc__head { padding: 1.15rem 0; }
+
+  /* purchase bar pinned to the bottom of the screen */
+  .product__actions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+    padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--nav-bg);
+    border-top: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+  .product__actions .btn { padding-block: 0.95rem; font-size: 0.62rem; letter-spacing: 0.18em; }
+  body.page--product { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+  body.page--product .toast { bottom: calc(5.4rem + env(safe-area-inset-bottom)); }
+
+  /* ---- cart becomes a bottom sheet ---- */
+  .cart {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: min(88svh, 46rem);
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 1.1rem 1.1rem 0 0;
+    transform: translate3d(0, 100%, 0);
+    box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.18);
+  }
+  .cart.is-open { transform: none; }
+  .cart__head { padding: 1.1rem var(--gutter); }
+  .cart__body { padding: 1.1rem var(--gutter); }
+  .cart__foot { padding: 1.1rem var(--gutter) calc(1.1rem + env(safe-area-inset-bottom)); }
+  .cart-item { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0.8rem; }
+  .cart-item__thumb { width: 56px; height: 68px; }
+
+  /* ---- craft + footer ---- */
+  .craft { padding: 2rem 0; }
+  .craft__intro { gap: 0.9rem; }
+  .features { gap: 1.9rem; }
+  .footer__inner { gap: 1.4rem; }
+  .toast { bottom: calc(1.2rem + env(safe-area-inset-bottom)); }
+}
+
+/* ============================================================
+   Desktop pointer effects — a real mouse only
+
+   (hover: hover) and (pointer: fine) above the phone layout.
+   Phones, tablets in touch mode and Chrome's device emulation
+   fail these queries, so nothing follows a finger.
+   ============================================================ */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  /* the photo and the quote are moved by gsap.quickTo in
+     script.js; the photo is oversized there so its edges never
+     show while it drifts and tilts */
+  .hero__media { transform-origin: 50% 50%; }
+  .hero__quote-wrap { will-change: transform; }
+
+  /* no outline around a card photograph: it stayed visible after a
+     swatch was clicked, as a black or white frame on the photo */
+
+  /* the photo lifts by 2% on hover. It carries no theme fade of its
+     own: with View Transitions the light/dark pair flips inside the
+     page snapshot, exactly as it does on a phone. Without View
+     Transitions the pair fades with the colour tokens, as on a phone. */
+  .cards .card .card__media .swap .swap__img {
+    transition:
+      transform var(--m-image) var(--m-ease),
+      scale var(--m-fill) var(--m-ease);
+  }
+  @supports not (view-transition-name: root) {
+    .cards .card .card__media .swap .swap__img {
+      transition:
+        opacity var(--theme-duration) var(--theme-ease),
+        transform var(--m-image) var(--m-ease),
+        scale var(--m-fill) var(--m-ease);
+    }
+  }
+  .cards .card:hover .card__media .swap__img,
+  .cards .card:focus-within .card__media .swap__img { scale: 1.02; }
+}
+
+/* ============================================================
+   Reduced motion — everything stays visible and still
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .hero__media { transform: none !important; }
+  .loader { display: none; }
+  [data-reveal], .word__in, .hero__actions, .hero__swap, .nav, [data-fade] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  /* the dissolve becomes one short, plain fade */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--theme-duration) !important;
+    animation-timing-function: ease !important;
+  }
+  :root {
+    transition:
+      --bg var(--theme-duration) linear,
+      --surface var(--theme-duration) linear,
+      --media-bg var(--theme-duration) linear,
+      --text var(--theme-duration) linear,
+      --text-muted var(--theme-duration) linear,
+      --ink var(--theme-duration) linear,
+      --line var(--theme-duration) linear,
+      --line-strong var(--theme-duration) linear,
+      --line-invert var(--theme-duration) linear,
+      --nav-bg-solid var(--theme-duration) linear,
+      --quote-accent var(--theme-duration) linear !important;
+  }
+}

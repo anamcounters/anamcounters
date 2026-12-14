@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anam — Product</title>
+  <meta name="description" content="A precision tally counter by Anam.">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400;500&family=DM+Mono:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+
+  <script>
+    (function () {
+      var saved = '';
+      try { saved = window.localStorage.getItem('anam.theme') || ''; } catch (error) {}
+      var dark = saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body class="is-loaded page--product">
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="anam-logo" viewBox="0 0 1433 320">
+      <path d="M 799,94 L 773,120 L 799,145 L 801,145 L 826,121 Z M 1432,235 L 1423,218 L 1414,209 L 1398,198 L 1366,183 L 1309,167 L 1256,159 L 1200,155 L 1142,155 L 1089,159 L 1088,154 L 1092,139 L 1112,87 L 1138,39 L 1153,17 L 1165,3 L 1154,0 L 1141,3 L 1126,10 L 1080,39 L 923,162 L 885,187 L 861,198 L 845,198 L 835,191 L 830,177 L 833,153 L 830,151 L 822,155 L 803,172 L 786,183 L 765,193 L 737,201 L 715,204 L 676,204 L 642,200 L 606,192 L 598,188 L 624,171 L 640,156 L 648,143 L 649,133 L 642,122 L 631,116 L 610,111 L 584,111 L 562,115 L 541,122 L 483,152 L 459,158 L 435,158 L 347,148 L 289,147 L 250,150 L 216,155 L 159,169 L 107,190 L 79,206 L 48,229 L 23,255 L 7,278 L 0,293 L 13,275 L 31,256 L 66,228 L 108,205 L 156,188 L 187,181 L 216,177 L 242,175 L 281,175 L 327,179 L 401,190 L 435,190 L 467,182 L 495,168 L 510,158 L 513,159 L 516,176 L 523,188 L 533,198 L 546,207 L 567,217 L 592,225 L 622,231 L 648,234 L 695,234 L 727,229 L 761,218 L 806,195 L 809,196 L 811,208 L 819,220 L 831,226 L 843,226 L 904,207 L 941,198 L 1042,181 L 1042,213 L 1046,233 L 1057,256 L 1076,277 L 1098,292 L 1120,302 L 1155,312 L 1195,318 L 1252,319 L 1287,316 L 1327,309 L 1369,297 L 1394,286 L 1417,270 L 1430,254 L 1432,248 Z M 1084,178 L 1086,176 L 1144,171 L 1218,170 L 1275,175 L 1319,183 L 1368,198 L 1401,216 L 1415,229 L 1419,235 L 1423,249 L 1422,256 L 1418,264 L 1411,271 L 1392,281 L 1360,292 L 1324,300 L 1281,305 L 1231,305 L 1184,298 L 1155,289 L 1136,280 L 1117,267 L 1105,255 L 1096,242 L 1087,221 L 1084,207 Z M 538,144 L 563,138 L 592,138 L 614,145 L 619,152 L 610,163 L 591,175 L 577,181 L 554,166 L 544,155 Z M 1116,29 L 1099,52 L 1080,83 L 1059,127 L 1048,161 L 1046,163 L 991,169 L 944,177 L 934,177 L 1059,68 L 1093,42 L 1115,28 Z" fill="currentColor" fill-rule="evenodd"/>
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <nav class="nav__left" id="navLinks" aria-label="Primary"></nav>
+
+      <a class="nav__logo" href="index.html" aria-label="Anam — home">
+        <svg class="logo" viewBox="0 0 1433 320" aria-hidden="true"><use href="#anam-logo"></use></svg>
+      </a>
+
+      <div class="nav__right">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
+          </svg>
+        </button>
+        <button class="cart-btn" id="cartOpen" type="button" aria-label="Open cart — 0 items" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.4 8.2h13.2l-1 12.2H6.4z"></path>
+            <path d="M9 8.2V6.4a3 3 0 0 1 6 0v1.8"></path>
+          </svg>
+          <span class="cart-btn__count is-zero" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="product" aria-label="Product detail">
+      <div class="shell" id="productRoot"></div>
+    </section>
+
+    <!-- ============ NOTIFY ============ -->
+    <section class="product-notify" aria-label="Notify me">
+      <div class="shell">
+        <div class="notify" id="notifyBlock">
+          <div class="notify__copy">
+            <p class="notify__title" id="notifyTitle">Online purchase opening soon</p>
+            <p class="notify__text" id="notifyText">The collection is being finished by hand. Leave your email and we will write once, quietly.</p>
+            <p class="notify__contact" id="notifyContact" hidden></p>
+          </div>
+          <form class="notify__form" id="notifyForm" novalidate>
+            <div class="field" id="notifyField">
+              <label class="sr-only" for="notifyEmail">Email address</label>
+              <input id="notifyEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="notifyError">
+              <button class="btn btn--line btn--notify" type="submit"><span id="notifyButtonLabel">Notify me</span></button>
+            </div>
+            <p class="notify__error" id="notifyError" role="alert" hidden>Please enter a valid email address.</p>
+          </form>
+          <p class="notify__done" id="notifyDone" tabindex="-1" hidden>Thank you. We will be in touch when the collection opens.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer__inner">
+      <a class="footer__brand" href="index.html" aria-label="Anam — home">
+        <svg class="logo footer__logo" viewBox="0 0 1433 320" aria-hidden="true"><use href="#anam-logo"></use></svg>
+      </a>
+      <p class="footer__line" id="footerLine">Anam</p>
+      <nav class="footer__links" id="footerLinks" aria-label="Footer"></nav>
+      <div class="footer__contact" id="footerContact" data-reveal></div>
+      <div class="footer__meta">
+        <p id="footerCopyright">© 2026 Anam. All rights reserved.</p>
+        <p class="footer__concept" id="footerConcept">This website is a concept. The products shown are not real and are coming soon.</p>
+        <p id="footerPriceNote">All prices in UAE Dirham (AED).</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-scrim" id="cartScrim" aria-hidden="true"></div>
+
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" tabindex="-1" inert>
+    <header class="cart__head">
+      <div>
+        <p class="label">Your selection</p>
+        <h2 class="cart__title" id="cartTitle">Cart</h2>
+      </div>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </header>
+
+    <div class="cart__body">
+      <p class="cart__empty" id="cartEmpty">Your cart is empty. Every count has a value.</p>
+      <ul class="cart__items" id="cartItems"></ul>
+    </div>
+
+    <footer class="cart__foot">
+      <div class="cart__row">
+        <span class="cart__row-label">Subtotal</span>
+        <span class="cart__row-val"><span class="money__cur" data-currency>AED</span> <span class="money__val" id="cartSubtotal" data-value="0">0</span></span>
+      </div>
+      <div class="cart__row cart__row--total">
+        <span class="cart__row-label">Total</span>
+        <span class="cart__row-val cart__row-val--total"><span class="money__cur" data-currency>AED</span> <span class="money__val" id="cartTotal" data-value="0">0</span></span>
+      </div>
+      <p class="cart__note" id="cartNote">All prices in UAE Dirham (AED).</p>
+      <button class="btn btn--checkout" id="checkoutBtn" type="button" disabled><span id="checkoutLabel">Not Available</span></button>
+      <p class="cart__disclaimer">Online checkout is opening soon — no payment will be taken.</p>
+    </footer>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__text" id="toastText">Added to cart</span>
+  </div>
+
+  <p class="sr-only" id="cartStatus" role="status" aria-live="polite"></p>
+
+  <script src="smooth-scroll.js" defer></script>
+  <script src="theme.js" defer></script>
+  <script src="product.js" defer></script>
+  <script src="mobile.js" defer></script>
+</body>
+</html>
